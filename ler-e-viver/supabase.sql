@@ -1,0 +1,10 @@
+-- Ler é Viver · esquema aplicado no Supabase do Meridiano (migration ler_e_viver_v1). Referência: já está aplicado.
+-- Tabelas (RLS ligado; só educadores de lev_educators leem/escrevem direto):
+--   lev_educators(user_id) · lev_students(nome, iniciais, cor, foto, apresentação, palavras geradoras, ativo)
+--   lev_progress(xp, sequência, dias, state jsonb com fases/medalhas) · lev_events(log de cada atividade)
+--   lev_writings(textos e sondagens) · lev_recordings(áudios dos alunos) · lev_messages(recados do educador)
+--   lev_sondagens(classificação da hipótese de escrita feita pelo educador)
+-- Alunos entram sem senha: o app só usa as funções RPC security definer abaixo, que validam o aluno ativo.
+--   lev_list_students() · lev_state(aluno) · lev_log(aluno, tipo, atividade, ok, xp, detalhe, estado)
+--   lev_write(aluno, tipo, texto, imagem) · lev_recorded(aluno, atividade, caminho) · lev_heard(aluno, recado)
+-- Storage: bucket privado lev-gravacoes (aluno só envia para alunos/...; educador ouve) e bucket público lev-recados (só educador envia).

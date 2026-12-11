@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1F5A85">
+<meta name="robots" content="noindex">
+<title>Ler é Viver · Painel do educador</title>
+<style>
+@font-face{font-family:'Newsreader';src:url(../fonts/Newsreader-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Karla';src:url(../fonts/Karla-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{--azul:#1F5A85;--fundo:#0F3550;--creme:#F7F1E6;--ambar:#F2B33D;--coral:#E8735A;--verde:#3FA37C;--tinta:#1B2733;--ceu:#9CC7E6;--linha:#e4dccd}
+*{box-sizing:border-box}body{margin:0;font-family:Karla,system-ui,sans-serif;background:#EFE9DD;color:var(--tinta);font-size:16px;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;margin:0;line-height:1.15}
+header{background:linear-gradient(135deg,var(--azul),var(--fundo));color:var(--creme);padding:18px 20px}
+header .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:28px;flex:1}header h1 small{display:block;font-family:Karla;font-size:13px;letter-spacing:.12em;color:var(--ambar);font-weight:800}
+header a,header button.lk{color:var(--ceu);font-weight:700;background:none;border:0;font:inherit;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer;background:var(--ambar);color:var(--tinta)}
+.btn.sec{background:#fff;border:2px solid var(--linha)}.btn.verde{background:var(--verde);color:#fff}.btn.coral{background:var(--coral);color:#fff}.btn.sm{padding:7px 12px;font-size:14px}
+.btn[disabled]{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(15,53,80,.08)}
+.aluno{cursor:pointer;transition:transform .12s}.aluno:hover{transform:translateY(-2px)}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.foto{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px;background-size:cover;background-position:center;flex:none}
+.foto.g{width:88px;height:88px;font-size:32px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.kpi{background:#F6F2EA;border-radius:12px;padding:8px;text-align:center}.kpi b{display:block;font-size:22px}.kpi span{font-size:12px;color:#5d6b77;font-weight:700}
+.bar{height:10px;border-radius:5px;background:#EEE6D8;overflow:hidden}.bar i{display:block;height:100%;background:var(--verde)}
+.spark{display:flex;gap:3px;align-items:flex-end;height:40px;margin-top:8px}.spark i{flex:1;background:var(--ceu);border-radius:3px 3px 0 0;min-height:2px}.spark i.h{background:var(--ambar)}
+.mut{color:#5d6b77}.pq{font-size:13px}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#F6F2EA}
+.tag.ok{background:#DDF3E8;color:#1D5E45}.tag.no{background:#FBE3DD;color:#8A3524}.tag.amb{background:#FDF0D3;color:#7a5410}
+.sec{margin-top:22px}.sec h3{font-size:22px;margin-bottom:10px}
+.fases{display:grid;gap:8px}.fase{display:grid;grid-template-columns:1fr repeat(3,90px);gap:8px;align-items:center;background:#F6F2EA;border-radius:12px;padding:10px 12px}
+.fase .m{font-size:13px;text-align:center;font-weight:700}
+@media(max-width:620px){.fase{grid-template-columns:1fr repeat(3,56px)}.fase .m small{display:none}.kpis{grid-template-columns:repeat(2,1fr)}}
+.linha{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #F0EBE1;align-items:baseline}.linha:last-child{border:0}.linha .q{font-size:13px;color:#5d6b77;min-width:96px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+label{display:block;font-weight:800;font-size:14px;margin:12px 0 6px}
+input,textarea,select{width:100%;border:2px solid var(--linha);border-radius:12px;padding:11px 12px;font:inherit;background:#fff}
+textarea{min-height:90px}
+.modal{position:fixed;inset:0;background:rgba(15,53,80,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px;z-index:20}
+.modal.on{display:flex}.modal .card{max-width:980px;width:100%;position:relative}
+.x{position:absolute;right:14px;top:12px;font-size:28px;border:0;background:none;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px;font-weight:800;opacity:0;transition:.3s;z-index:40;pointer-events:none}.toast.on{opacity:1}
+.login{max-width:420px;margin:60px auto}
+.som{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+audio{max-width:100%;height:38px}
+.sond{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.sond .it{background:#F6F2EA;border-radius:12px;padding:10px;text-align:center}.sond img{width:100%;border-radius:8px;background:#fff}
+.sond .it b{font-size:20px;letter-spacing:.06em;display:block;margin-top:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.vazio{padding:16px;text-align:center;color:#5d6b77;background:#F6F2EA;border-radius:12px}
+</style>
+</head>
+<body>
+<header><div class="in"><h1><small>LER É VIVER</small>Painel do educador</h1><span id="who"></span></div></header>
+<main>
+  <div id="auth" class="card login" style="display:none">
+    <h2>Entrar</h2><p class="mut">Use a sua conta do Meridiano Studio.</p>
+    <form id="fLogin"><label>E-mail</label><input id="email" type="email" autocomplete="username" required><label>Senha</label><input id="pw" type="password" autocomplete="current-password" required>
+    <p id="authMsg" class="mut"></p><button class="btn" style="width:100%;justify-content:center">Entrar</button></form>
+  </div>
+  <div id="main" style="display:none">
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
+      <h2 style="flex:1;font-size:30px">Alunos</h2>
+      <button class="btn sec" id="copiaLink">Copiar link do app</button>
+      <button class="btn sec" id="recadoTodos">Recado para todos</button>
+      <button class="btn" id="novo">+ Novo aluno</button>
+    </div>
+    <div class="grid" id="alunos"></div>
+    <p class="mut pq" style="margin-top:22px">Conteúdo da Unidade I baseado na coleção <i>Trilhas para Alfabetização</i> (MEC/SECADI, Pacto EJA, 2025). Os dados ficam no Supabase do Meridiano (tabelas <code>lev_*</code>), não neste repositório.</p>
+  </div>
+</main>
+<div class="modal" id="modal"><div class="card" id="mc"></div></div>
+<div class="toast" id="toast"></div>
+<script src="../vendor/supabase.umd.js"></script>
+<script src="../conteudo.js?v=1"></script>
+<script src="painel.js?v=1"></script>
+</body>
+</html>
